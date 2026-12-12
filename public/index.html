@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HealthTrack — Patient Symptom Tracker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">+</span>
+          <div>
+            <h1>HealthTrack</h1>
+            <p class="subtitle">Patient Symptom Log &amp; Provider Insights</p>
+          </div>
+        </div>
+        <div class="patient-switcher">
+          <label for="patientSelect">Patient</label>
+          <select id="patientSelect" aria-label="Select patient"></select>
+          <button id="openRegisterBtn" type="button" class="btn btn-secondary">
+            + Register Patient
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="container main-grid">
+      <section class="card form-card" aria-labelledby="log-form-heading">
+        <h2 id="log-form-heading">Log New Symptom</h2>
+        <form id="symptomForm" novalidate>
+          <div class="field">
+            <label for="symptomDescription">Symptom Description</label>
+            <textarea
+              id="symptomDescription"
+              name="symptomDescription"
+              rows="3"
+              placeholder="e.g., Persistent throbbing headache behind left eye"
+              required
+            ></textarea>
+          </div>
+
+          <div class="field">
+            <div class="label-row">
+              <label for="severity">Severity (1 = Mild, 10 = Severe)</label>
+              <span id="severityValue" class="severity-pill severity-mid">5 / 10</span>
+            </div>
+            <input
+              id="severity"
+              name="severity"
+              type="range"
+              min="1"
+              max="10"
+              value="5"
+            />
+            <div class="range-ticks" aria-hidden="true">
+              <span>1</span><span>5</span><span>10</span>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="timestamp">Date &amp; Time (optional, defaults to now)</label>
+            <input id="timestamp" name="timestamp" type="datetime-local" />
+          </div>
+
+          <div id="feedbackBanner" class="feedback hidden" role="alert"></div>
+
+          <button id="submitBtn" type="submit" class="btn btn-primary">
+            Submit Symptom Log
+          </button>
+        </form>
+      </section>
+
+      <section class="card chart-card" aria-labelledby="chart-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="chart-heading">30-Day Severity Trend</h2>
+            <p class="muted">Daily average symptom severity over the last 30 days</p>
+          </div>
+          <span id="avgBadge" class="stat-badge">Avg: —</span>
+        </div>
+        <div class="chart-wrapper">
+          <canvas id="trendChart" width="640" height="260" aria-label="30-day average symptom severity line chart"></canvas>
+          <p id="chartEmpty" class="empty-state hidden">
+            No symptom logs in the last 30 days for this patient.
+          </p>
+        </div>
+      </section>
+
+      <section class="card table-card" aria-labelledby="table-heading">
+        <div class="card-header">
+          <div>
+            <h2 id="table-heading">Symptom History</h2>
+            <p class="muted">Sorted chronologically (latest entries at the bottom)</p>
+          </div>
+          <span id="logCountBadge" class="stat-badge">0 entries</span>
+        </div>
+
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Timestamp</th>
+                <th>Symptom Description</th>
+                <th>Severity</th>
+              </tr>
+            </thead>
+            <tbody id="symptomTableBody">
+              <tr>
+                <td colspan="3" class="empty-cell">Loading symptom logs...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="registerModal" class="modal" aria-labelledby="register-modal-title">
+      <form id="registerForm" class="modal-card" novalidate>
+        <div class="modal-header">
+          <h2 id="register-modal-title">Register New Patient</h2>
+          <button id="closeRegisterBtn" type="button" class="icon-btn" aria-label="Close">
+            &times;
+          </button>
+        </div>
+        <div class="field">
+          <label for="regFullName">Full Name</label>
+          <input id="regFullName" type="text" placeholder="e.g., Jane Doe" required />
+        </div>
+        <div class="field">
+          <label for="regPatientId">Patient ID (optional, auto-generated if blank)</label>
+          <input id="regPatientId" type="text" placeholder="e.g., patient-001" />
+        </div>
+        <div class="field">
+          <label for="regDob">Date of Birth (optional)</label>
+          <input id="regDob" type="date" />
+        </div>
+        <div id="registerFeedback" class="feedback hidden" role="alert"></div>
+        <div class="modal-actions">
+          <button id="cancelRegisterBtn" type="button" class="btn btn-secondary">Cancel</button>
+          <button id="registerSubmitBtn" type="submit" class="btn btn-primary">
+            Create Patient
+          </button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
